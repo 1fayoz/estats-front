@@ -95,6 +95,7 @@ export function LandingFooter({ locale = "uz" }: { locale?: "uz" | "ru" | "en" }
           <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
             <span>© {new Date().getFullYear()} {siteConfig.name}.</span>
             <span>Независимая платформа аналитики и управления для селлеров маркетплейсов.</span>
+            <a href="https://webforge-solutions.uz" target="_blank" rel="noopener" className="text-xs text-muted-foreground hover:underline">Разработано WEBFORGE</a>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted-foreground">Язык:</span>
@@ -161,6 +162,7 @@ export function LandingFooter({ locale = "uz" }: { locale?: "uz" | "ru" | "en" }
           <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
             <span>© {new Date().getFullYear()} {siteConfig.name}.</span>
             <span>Independent multi-marketplace analytics and operations platform.</span>
+            <a href="https://webforge-solutions.uz" target="_blank" rel="noopener" className="text-xs text-muted-foreground hover:underline">Developed by WEBFORGE</a>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted-foreground">Language:</span>
@@ -246,6 +248,7 @@ export function LandingFooter({ locale = "uz" }: { locale?: "uz" | "ru" | "en" }
         <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
           <span>© {new Date().getFullYear()} {siteConfig.name}.</span>
           <span>Marketpleys sotuvchilari uchun mustaqil analitika va boshqaruv platformasi.</span>
+          <a href="https://webforge-solutions.uz" target="_blank" rel="noopener" className="text-xs text-muted-foreground hover:underline">WEBFORGE tomonidan ishlab chiqilgan</a>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs text-muted-foreground">Til:</span>
