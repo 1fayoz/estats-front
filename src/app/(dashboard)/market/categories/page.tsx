@@ -20,9 +20,9 @@ const KPIS: { key: string; label: string; format?: (v: number | null | undefined
   { key: "revenue", label: "Tushim (soʻm)" },
   { key: "units", label: "Sotuv, donada" },
   { key: "shops", label: "Do'kon", format: fmt.int },
-  { key: "shops_with_sales", label: "... sotuvlar bilan", format: fmt.pct(0) },
+  { key: "shops_with_sales", label: "Sotuvi bor do'konlar", format: fmt.pct(0) },
   { key: "cards", label: "Kartochkalar" },
-  { key: "cards_with_sales", label: "... sotuvlar bilan", format: fmt.pct(0) },
+  { key: "cards_with_sales", label: "Sotuvi bor kartochkalar", format: fmt.pct(0) },
   { key: "skus", label: "SKU" },
   { key: "turnover", label: "Oborot, kunlik", format: fmt.dec(0), invert: true },
 ];

@@ -519,7 +519,7 @@ function Mini({
         className={cn(
           "mt-0.5 font-semibold tabular-nums",
           tone === "positive" && "text-emerald-600 dark:text-emerald-400",
-          tone === "negative" && "text-destructive"
+          tone === "negative" && "text-[color:var(--bad)]"
         )}
       >
         {formatSum(value)}
@@ -547,7 +547,7 @@ function Stat({
           "mt-0.5 font-semibold tabular-nums",
           accent && "text-primary",
           tone === "positive" && "text-emerald-600 dark:text-emerald-400",
-          tone === "negative" && "text-destructive"
+          tone === "negative" && "text-[color:var(--bad)]"
         )}
       >
         {value}

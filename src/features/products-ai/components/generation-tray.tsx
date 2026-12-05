@@ -20,6 +20,8 @@ import { JobLine } from "@/features/products-ai/components/job-progress";
  * `fixed` bo'lgani uchun endi doim ko'rinadi; yig'ilganda kichik
  * chiziqqa tushadi, band qilib turmaslik uchun.
  */
+const TRAY_COLLAPSED_KEY = "estats:ai-tray:collapsed";
+
 export function AiGenerationTray({
   rows,
   onOpen,
@@ -27,11 +29,24 @@ export function AiGenerationTray({
   rows: AiDraftRow[];
   onOpen: (id: number) => void;
 }) {
-  const [collapsed, setCollapsed] = React.useState(false);
+  // Sotuvchining o'z tanlovi (yig'di / ochdi) — sahifalar orasida eslab qolinadi.
+  // Tanlov bo'lmasa: AI ishlayotganda ochiq, hammasi tugagan bo'lsa yig'iq —
+  // aks holda tayyor/xato kartochkalar ro'yxati jadvalning o'ng ustunlarini
+  // (qoldiq, zaxira qiymati) har sahifada yopib turardi.
+  const [choice, setChoice] = React.useState<boolean | null>(null);
+  React.useEffect(() => {
+    const saved = window.localStorage.getItem(TRAY_COLLAPSED_KEY);
+    if (saved !== null) setChoice(saved === "1");
+  }, []);
 
   if (!rows.length) return null;
 
   const running = rows.filter((row) => row.progress < 100 && !row.error);
+  const collapsed = choice ?? running.length === 0;
+  const setCollapsed = (next: boolean) => {
+    setChoice(next);
+    window.localStorage.setItem(TRAY_COLLAPSED_KEY, next ? "1" : "0");
+  };
   const attention = rows.filter((row) => row.progress === 100 || row.error);
   // E'tibor talab qilgani (tayyor yoki xato) yuqorida, "hali
   // ishlayotgani" pastda — sotuvchi avval hal qilinishi kerak
@@ -55,7 +70,7 @@ export function AiGenerationTray({
       <div>
         <button
           type="button"
-          onClick={() => setCollapsed((v) => !v)}
+          onClick={() => setCollapsed(!collapsed)}
           aria-expanded={!collapsed}
           className="flex min-h-11 w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs font-medium transition-colors hover:bg-accent/40"
         >
