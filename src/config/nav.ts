@@ -104,11 +104,11 @@ export const NAV_GROUPS: NavGroup[] = [
         description: "Uzum komissiya va to'lovlari",
       },
       {
-        label: "Hujjatlar (Didox)",
+        label: "Hujjatlar",
         action: "didox.view",
         href: "/documents" as Route,
         icon: FileSignature,
-        description: "Hisob-faktura va dalolatnomalar — E-IMZO bilan qabul",
+        description: "Kompensatsiya, solishtirish dalolatnomasi, xat — tayyorlash va Didox",
         badge: "Yangi",
       },
     ],

@@ -2066,3 +2066,36 @@ export async function fetchDidoxPdf(id: string): Promise<Blob> {
   }
   return response.blob();
 }
+
+// ── «Hujjatlar»: eStats'da tayyorlanadigan chiquvchi hujjatlar ─────────────
+export const fetchRequisites = () =>
+  request<import("@/features/documents/types").Requisites>("/documents/requisites");
+
+export const saveRequisites = (payload: import("@/features/documents/types").Requisites) =>
+  request<import("@/features/documents/types").Requisites>("/documents/requisites", {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+
+export const fetchSellerDocs = () =>
+  request<{ items: import("@/features/documents/types").SellerDoc[] }>("/documents");
+
+export const createSellerDoc = (payload: import("@/features/documents/types").SellerDocInput) =>
+  request<import("@/features/documents/types").SellerDoc>("/documents", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+export const updateSellerDoc = (id: number, payload: import("@/features/documents/types").SellerDocInput) =>
+  request<import("@/features/documents/types").SellerDoc>(`/documents/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+
+export const deleteSellerDoc = (id: number) => request<void>(`/documents/${id}`, { method: "DELETE" });
+
+export const fetchDocProducts = () =>
+  request<import("@/features/documents/types").ProductPick[]>("/documents/prefill/products");
+
+export const fetchReconPrefill = (month: string) =>
+  request<import("@/features/documents/types").ReconPrefill>(`/documents/prefill/reconciliation${qs({ month })}`);

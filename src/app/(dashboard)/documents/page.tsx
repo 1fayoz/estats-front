@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { FileSignature, Inbox, Loader2, Plug, RefreshCw, Send, Store } from "lucide-react";
+import { FilePlus2, FileSignature, Inbox, Loader2, Plug, RefreshCw, Send, Store } from "lucide-react";
 
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DocumentActionDialog, type DocumentAction } from "@/features/didox/components/document-action-dialog";
 import { DocumentDrawer } from "@/features/didox/components/document-drawer";
 import { UzumMonthly } from "@/features/didox/components/uzum-monthly";
+import { PreparedDocuments } from "@/features/documents/components/prepared-documents";
 import { AWAITING_ME, DOCTYPE_OPTIONS, STATUS_OPTIONS, doctypeLabel, formatDocDate, statusVariant } from "@/features/didox/labels";
 import type { DidoxConnection, DidoxDirection, DidoxDocument, DidoxDocumentList } from "@/features/didox/types";
 import { ApiError, fetchDidoxConnection, fetchDidoxDocuments, fetchDidoxStats } from "@/lib/api";
@@ -32,17 +33,42 @@ export default function DocumentsPage() {
   const shopId = useUserStore((s) => s.activeShopId);
   return (
     <React.Suspense fallback={<Skeleton className="h-72 rounded-2xl" />}>
-      <DocumentsWorkspace key={`${workspaceId ?? "w"}:${shopId ?? "s"}`} />
+      <DocumentsHub key={`${workspaceId ?? "w"}:${shopId ?? "s"}`} />
     </React.Suspense>
   );
 }
 
 /**
- * «Hujjatlar (Didox)» — kiruvchi/chiquvchi elektron hujjatlar va Uzum'ning
- * oylik hisob-faktura/dalolatnomalari. Ko'rish — `didox.view`, qabul/rad —
+ * «Hujjatlar» — ikki qism:
+ * 1. «Tayyorlash» (asosiy, Didox SHART EMAS): kompensatsiya talabi, solishtirish
+ *    dalolatnomasi, erkin xat — eStats'da tuziladi, saqlanadi, chop etiladi / PDF.
+ * 2. «Didox»: kiruvchi/chiquvchi elektron hujjatlar va Uzum'ning oylik
+ *    hisob-faktura/dalolatnomalari (ulangan bo'lsa).
+ */
+function DocumentsHub() {
+  const [section, setSection] = useQueryState("section", "prepare");
+  return (
+    <Tabs value={section === "didox" ? "didox" : "prepare"} onValueChange={setSection}>
+      <TabsList aria-label="Hujjatlar bo'limlari">
+        <TabsTrigger value="prepare"><FilePlus2 className="size-4" />Tayyorlash</TabsTrigger>
+        <TabsTrigger value="didox"><FileSignature className="size-4" />Didox</TabsTrigger>
+      </TabsList>
+      <TabsContent value="prepare" className="mt-4">
+        {section !== "didox" && <PreparedDocuments />}
+      </TabsContent>
+      <TabsContent value="didox" className="mt-4">
+        {section === "didox" && <DidoxWorkspace />}
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+/**
+ * Didox — kiruvchi/chiquvchi elektron hujjatlar va Uzum'ning oylik
+ * hisob-faktura/dalolatnomalari. Ko'rish — `didox.view`, qabul/rad —
  * `didox.control` (imzo faqat brauzerda, E-IMZO bilan).
  */
-function DocumentsWorkspace() {
+function DidoxWorkspace() {
   const canControl = useCan("didox.control");
   const canReconcile = useCan("finance.view");
   const [tab, setTab] = useQueryState("tab", "incoming");
@@ -69,7 +95,7 @@ function DocumentsWorkspace() {
     return (
       <div className="space-y-4">
         <EmptyState icon={FileSignature} title="Didox hali ulanmagan"
-          description="Uzum'ning hisob-faktura va dalolatnomalarini shu yerda ko'rish va E-IMZO bilan qabul qilish uchun Didox hisobingizni ulang." />
+          description="Hujjat tayyorlash uchun Didox shart emas — «Tayyorlash» bo'limidan foydalaning. Didox ulansa Uzum'ning hisob-faktura va dalolatnomalarini shu yerda ko'rib, E-IMZO bilan qabul qilasiz." />
         <div className="flex justify-center">
           <Button asChild><Link href={"/integrations?tab=didox" as Route}><Plug />Integratsiyalarda ulash</Link></Button>
         </div>
